@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+
+:root{
+    --bg:#07060a;
+    --glass:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.10);
+
+    --purple:#9c7cff;
+    --pink:#f1b2ff;
+
+    --text:#fff;
+    --muted:#b7b0cc;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+    font-family:Segoe UI, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    filter:blur(200px);
+    opacity:.18;
+    z-index:-1;
+}
+
+body::before{
+    background:var(--purple);
+    top:-250px;
+    left:-200px;
+}
+
+body::after{
+    background:var(--pink);
+    bottom:-250px;
+    right:-200px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.nav-trigger{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:25px;
+    z-index:998;
+}
+
+nav{
+    position:fixed;
+    top:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1100px,90%);
+    z-index:999;
+    transition:.4s cubic-bezier(.22,1,.36,1);
+    opacity:0;
+}
+
+.nav-inner{
+    backdrop-filter:blur(18px);
+    background:rgba(10,8,14,.6);
+    border:1px solid var(--border);
+    border-radius:999px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 28px;
+}
+
+.logo{
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.links{
+    display:flex;
+    gap:25px;
+}
+
+.links a{
+    color:var(--muted);
+    text-decoration:none;
+}
+
+.links a:hover{color:#fff;}
+
+.nav-trigger:hover + nav,
+nav:hover{
+    top:20px;
+    opacity:1;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-size:clamp(3rem,8vw,7rem);
+    line-height:1;
+    background:linear-gradient(90deg,#fff,var(--purple),var(--pink));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    margin-top:20px;
+    color:var(--muted);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:100px 20px;
+}
+
+.title{
+    font-size:2.5rem;
+    margin-bottom:30px;
+    text-align: center;
+    width: 100%;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.project{
+    margin-bottom:100px;
+}
+
+.project h2{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:20px;
+}
+
+.card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:24px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+.card:hover{
+    transform:translateY(-6px) scale(1.02);
+    border-color:rgba(156,124,255,.4);
+}
+
+.large{grid-column:span 8;}
+.small{grid-column:span 4;}
+.full{grid-column:span 12;}
+
+.card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+/* =========================
+   VIDEOS (AUTO-SCALING WRAPPER)
+========================= */
+
+.video-wrapper{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+
+    padding: 20px;
+    border-radius: 30px;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+
+    width: fit-content;
+    max-width: 100%;
+    margin: auto;
+    justify-content: center;
+}
+
+/* each video "card" */
+.video-card{
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* responsive iframe */
+.video-card iframe{
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    display: block;
+}
+
+/* =========================
+   DOCUMENTS (NEW STYLE)
+========================= */
+
+.doc{
+    padding:40px;
+}
+
+.doc h3{
+    font-size:1.3rem;
+    color:#fff;
+}
+
+.doc:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================
+   LIGHTBOX (IMAGES)
+========================= */
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:80vh;
+    border-radius:20px;
+}
+
+.controls{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:var(--purple);
+    color:white;
+}
+
+button:hover{
+    background:var(--pink);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    text-align:center;
+    padding:80px;
+    border-radius:30px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    font-size: 24px;
+}
+
+.social-link {
+    font-size: 32px;
+}
+
+/* =========================
+   PDF VIEWER
+========================= */
+
+#pdfViewer{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:10000;
+}
+
+#pdfViewer iframe{
+    width:90%;
+    height:85vh;
+    border:none;
+    border-radius:20px;
+    background:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="nav-trigger"></div>
+
+<nav>
+    <div class="nav-inner">
+        <div class="logo">PORTFOLIO</div>
+        <div class="links">
+            <a href="#work">Work</a>
+            <a href="#videos">Videos</a>
+            <a href="#docs">Docs</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Game Development<br>Work Showcase</h1>
+        <p>GameDev • QA • Game Studies</p>
+    </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+
+<div class="title">Some of my projects</div>
+
+<br>
+<br>
+<br>
+<br>
+
+<div class="project">
+    <h2 contenteditable="true">Projects I helped create</h2>
+
+    <div class="grid">
+        <div class="card large" onclick="openGallery(0,0)">
+            <img src="images/part/deforester.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(0,1)">
+            <img src="images/part/kaczor.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(0,2)">
+            <img src="images/part/lustra.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(0,4)">
+            <img src="images/part/tabletop.jpg">
+        </div>
+    </div>
+</div>
+
+<div class="project">
+    <h2 contenteditable="true">My personal projects</h2>
+
+    <div class="grid">
+        <div class="card large" onclick="openGallery(1,0)">
+            <img src="images/personal/bobbers.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(1,1)">
+            <img src="images/part/untitled.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(1,2)">
+            <img src="images/personal/isaac.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(1,3)">
+            <img src="images/personal/hopper.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(1,4)">
+            <img src="images/personal/unity.jpg">
+        </div>
+    </div>
+</div>
+
+<!--
+<div class="project">
+    <h2 contenteditable="true">Project Three</h2>
+
+    <div class="grid">
+        <div class="card large" onclick="openGallery(2,0)">
+            <img src="images/7.jpg">
+        </div>
+        <div class="card small" onclick="openGallery(2,1)">
+            <img src="images/8.png">
+        </div>
+        <div class="card small" onclick="openGallery(2,2)">
+            <img src="images/9.jpg">
+        </div>
+    </div>
+</div>
+
+-->
+
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+
+<div class="title">Videos</div>
+
+<div class="video-wrapper">
+
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/QhTiDEQVfwA" allowfullscreen></iframe>
+    </div>
+
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/NDEvdLVS1bU" allowfullscreen></iframe>
+    </div>
+
+    <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/tIJGAVWQnwk" allowfullscreen></iframe>
+    </div> 
+
+</div>
+
+</section>
+
+<!-- DOCS -->
+<section id="docs">
+
+<div class="title">Game Studies projects</div>
+
+<div class="grid">
+
+    <div class="card full doc" onclick="openPDF('pdfs/2.pdf')">
+        <h3>Propaganda i wsparcie finansowe rosyjskiej maszyny wojennej poprzez medium wybranych gier wideo</h3>
+    </div>
+
+    <div class="card full doc" onclick="openPDF('pdfs/3.pdf')">
+        <h3>Demony wojny: portret rosyjskiej inwazji na Ukrainę w ukraińskich grach komputerowych i jego globalna recepcja</h3>
+    </div>
+
+    <div class="card full doc" onclick="openPDF('pdfs/1.pdf')">
+        <h3>Offlands and Woodlands – Visual Analysis of biomes in “Minecraft”</h3>
+    </div>
+
+    <div class="card full doc" onclick="openPDF('pdfs/4.pdf')">
+        <h3>This is my message to my Master – Audio Analysis of soundtrack of “Terraria Calamity Mod”</h3>
+    </div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+<div class="contact">
+    <h2>Let’s Work Together</h2>
+    <a class="social-link" href="https://www.linkedin.com/in/david-dolidze-7b739b246/" target="_blank">LinkedIn</a>
+•
+    <a class="social-link" href="https://github.com/Quaver127" target="_blank">GitHub</a>
+•
+<a class="social-link" href="pdfs/David_Dolidze_CV.pdf " target="_blank">See résumé</a>
+</div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <img id="lbImg">
+    <div id="lbCaption" style="margin-top:12px;color:#b7b0cc;text-align:center;max-width:80%;"></div>
+    <div class="controls">
+        <button onclick="prev()">Prev</button>
+        <button onclick="next()">Next</button>
+        <button onclick="closeLB()">Close</button>
+    </div>
+</div>
+
+<!-- PDF VIEWER -->
+<div id="pdfViewer">
+    <iframe id="pdfFrame"></iframe>
+    <div class="controls">
+        <button onclick="closePDF()">Close</button>
+    </div>
+</div>
+
+<script>
+
+const projects = [
+
+    ["images/part/deforester.jpg",
+        "images/part/kaczor.jpg",
+        "images/part/lustra.jpg",
+        "images/part/tabletop.jpg"],
+
+    ["images/personal/bobbers.jpg",
+        "images/part/untitled.jpg",
+        "images/personal/isaac.jpg",
+        "images/personal/hopper.jpg",
+        "images/personal/unity.jpg"],
+
+    ["images/7.jpg",
+        "images/8.png",
+        "images/9.jpg"]
+];
+
+const projectDescriptions = [
+    ["Deforester - An incremental horror game about cutting trees and fighting off monsters to help recover your memory (Unfinised) (Playable Version Available)",
+        "Kaczor The Game - A metroidvania platformer with 'Hollow Knight' like movement (Unfinised) (Playable Version Available)",
+        "LUSTRA: Lachea's Tale - story-rich RPG that combines real-time spellcasting, exploration, and settlement building, set in a fractured floating island realm where ancient magic and mystery intertwine (Coming Soon to Steam (DEMO available)",
+        "Myth Of The Ancients - A digital version of a tabletop game with scripts for simplification of player actions (Available on Steam Workshop for Tabletop Simulator) (Analog version in the making)"],
+
+    ["Stolen Bobbers - Minecraft mod that adds bobbers from Stardew Valley to minecraft and overrides vanilla minecraft visual of bobber to the ones from the mod, made for Sunlit Society modpack (Available as part of the modpack)",
+        "Untitled Project - UE5 test project to try recreate various mechanics, which can be found in Assasin's Creed Games (Procedural parkour, melee and ranged combat, quest and npc system, inventory system, item stat system, day/night cycle (Only .mov file available)",
+        "Bazowanyj Isaac - A mod for The Binding Of Isaac which adds Ukrainian dubbing of the narrator (Available on Steam Workshop for The Binding Of Isaac)","Ugly Hopper - Mod for Hytale that adds simple hoppers (model taken from lantern from the base game) (created at the time of the launch of the game, obsolete now)",
+        "Simple Drawbox for Unity inspector to make changes easier and give better visual cues on headers"],
+
+    ["Third project image 1","Third project image 2","Third project image 3"]
+];
+
+let currentProject = 0;
+let currentIndex = 0;
+
+const lb = document.getElementById("lightbox");
+const img = document.getElementById("lbImg");
+
+function openGallery(p,i){
+    currentProject = p;
+    currentIndex = i;
+    update();
+    lb.style.display = "flex";
+}
+
+function update(){
+    img.src = projects[currentProject][currentIndex];
+    document.getElementById("lbCaption").textContent =
+        projectDescriptions[currentProject][currentIndex];
+}
+
+function next(){
+    currentIndex = (currentIndex + 1) % projects[currentProject].length;
+    update();
+}
+
+function prev(){
+    currentIndex =
+        (currentIndex - 1 + projects[currentProject].length)
+        % projects[currentProject].length;
+    update();
+}
+
+function closeLB(){
+    lb.style.display = "none";
+}
+
+/* PDF */
+const pdfViewer = document.getElementById("pdfViewer");
+const pdfFrame = document.getElementById("pdfFrame");
+
+function openPDF(path){
+    pdfFrame.src = path;
+    pdfViewer.style.display = "flex";
+}
+
+function closePDF(){
+    pdfViewer.style.display = "none";
+    pdfFrame.src = "";
+}
+
+pdfViewer.onclick = (e) => {
+    if(e.target === pdfViewer) closePDF();
+};
+
+</script>
+
+</body>
+</html>
